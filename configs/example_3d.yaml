@@ -1,0 +1,95 @@
+dimension: 3
+seed: 0
+
+colors:
+  GT: "#E69F00"
+  WGAN-GP: "#0072B2"
+  DDPM: "#009E73"
+  FM: "#D50035"
+
+default_segmentation:
+  method: binary
+  scale_mode: auto
+  threshold: 0.51
+  use_otsu: false
+  pores_are_dark: true
+  pore_label: 0
+
+datasets:
+  - name: GT
+    loader:
+      path: ./data/3d/gt
+      pattern: "*.np*"
+      sample_axis: 0
+      channel_axis: auto
+      max_samples: 20
+    filters: []
+
+  - name: WGAN-GP
+    loader:
+      path: ./data/3d/wgan
+      pattern: "*.np*"
+      sample_axis: 0
+      channel_axis: auto
+      max_samples: 20
+    filters:
+      - name: median
+        size: 3
+        times: 1
+
+  - name: DDPM
+    loader:
+      path: ./data/3d/ddpm
+      pattern: "*.np*"
+      sample_axis: 0
+      channel_axis: auto
+      max_samples: 20
+    filters: []
+
+  - name: FM
+    loader:
+      path: ./data/3d/fm
+      pattern: "*.np*"
+      sample_axis: 0
+      channel_axis: auto
+      max_samples: 20
+    filters: []
+
+descriptors:
+  - name: phase_fractions
+  - name: two_point
+    phase: 0
+    bins: 50
+    orientations: [xy, xz, yz]
+    n_slices: 3
+  - name: chord_length
+    phase: 0
+    bins: 32
+    orientations: [xy, xz, yz]
+    n_slices: 5
+  - name: lineal_path
+    phase: 0
+    max_length: 32
+    orientations: [xy, xz, yz]
+    n_slices: 5
+  - name: pore_size
+    phase: 0
+    bins: 32
+    max_samples: 5
+  - name: minkowski_basic
+    phase: 0
+    radii: [0, 1, 2]
+
+output:
+  outdir: ./results_3d
+  save_raw_images: true
+  save_segmented_images: true
+  save_histograms: true
+  save_descriptor_plots: true
+  save_tables: true
+  save_vtk: true
+  render_vtk: false
+  max_vtk_samples: 10
+  grid_rows: 5
+  grid_cols: 3
+  dpi: 300

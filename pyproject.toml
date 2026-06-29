@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "microstructure-toolkit"
+version = "0.1.0"
+description = "Configurable 2D/3D porous microstructure loading, segmentation, visualization, and descriptor analysis."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "matplotlib",
+    "scipy",
+    "scikit-image",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+paraview = []
+
+[project.scripts]
+microstructure-toolkit = "microstructure_toolkit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["microstructure_toolkit*"]

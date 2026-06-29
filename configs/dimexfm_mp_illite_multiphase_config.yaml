@@ -1,0 +1,217 @@
+dimension: 3
+seed: 0
+
+colors:
+  GT: "#000000"
+  calibrated_gt_spread: "#999999"
+  sweep_offset_m0_10: "#F0E442"
+  sweep_offset_m0_20: "#CC79A7"
+  sweep_offset_m0_40: "#D55E00"
+  sweep_offset_m0_60: "#D50035"
+  sweep_offset_p0_00: "#E69F00"
+  sweep_offset_p0_10: "#009E73"
+  sweep_offset_p0_20: "#0072B2"
+  sweep_offset_p0_40: "#56B4E9"
+  sweep_offset_p0_60: "#0000FF"
+
+# Three-phase segmentation.
+# Values are first min-max scaled to [0, 1], then assigned to three phase labels.
+# phase 0: low-intensity mode
+# phase 1: middle-intensity mode
+# phase 2: high-intensity mode
+default_segmentation:
+  method: multiphase
+  scale_mode: minmax
+  num_phases: 3
+  checkpoints: [0.0, 0.333, 0.667, 1.0]
+  pore_label: 0
+
+datasets:
+  - name: GT
+    loader:
+      path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM\gt_samples'
+      pattern: "*.np*"
+      sample_axis: 0
+      channel_axis: none
+      max_samples: null
+    filters: []
+
+  - name: calibrated_gt_spread
+    loader:
+      path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM_MP_ILLITE\offset_sweep_outputs\calibrated_gt_spread.npy'
+      sample_axis: 0
+      channel_axis: none
+      max_samples: null
+    filters: []
+
+  - name: sweep_offset_m0_10
+    loader:
+      path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM_MP_ILLITE\offset_sweep_outputs\sweep_offset_m0_10.npy'
+      sample_axis: 0
+      channel_axis: none
+      max_samples: null
+    filters: []
+
+  - name: sweep_offset_m0_20
+    loader:
+      path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM_MP_ILLITE\offset_sweep_outputs\sweep_offset_m0_20.npy'
+      sample_axis: 0
+      channel_axis: none
+      max_samples: null
+    filters: []
+
+  - name: sweep_offset_m0_40
+    loader:
+      path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM_MP_ILLITE\offset_sweep_outputs\sweep_offset_m0_40.npy'
+      sample_axis: 0
+      channel_axis: none
+      max_samples: null
+    filters: []
+
+  - name: sweep_offset_m0_60
+    loader:
+      path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM_MP_ILLITE\offset_sweep_outputs\sweep_offset_m0_60.npy'
+      sample_axis: 0
+      channel_axis: none
+      max_samples: null
+    filters: []
+
+  - name: sweep_offset_p0_00
+    loader:
+      path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM_MP_ILLITE\offset_sweep_outputs\sweep_offset_p0_00.npy'
+      sample_axis: 0
+      channel_axis: none
+      max_samples: null
+    filters: []
+
+  - name: sweep_offset_p0_10
+    loader:
+      path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM_MP_ILLITE\offset_sweep_outputs\sweep_offset_p0_10.npy'
+      sample_axis: 0
+      channel_axis: none
+      max_samples: null
+    filters: []
+
+  - name: sweep_offset_p0_20
+    loader:
+      path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM_MP_ILLITE\offset_sweep_outputs\sweep_offset_p0_20.npy'
+      sample_axis: 0
+      channel_axis: none
+      max_samples: null
+    filters: []
+
+  - name: sweep_offset_p0_40
+    loader:
+      path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM_MP_ILLITE\offset_sweep_outputs\sweep_offset_p0_40.npy'
+      sample_axis: 0
+      channel_axis: none
+      max_samples: null
+    filters: []
+
+  - name: sweep_offset_p0_60
+    loader:
+      path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM_MP_ILLITE\offset_sweep_outputs\sweep_offset_p0_60.npy'
+      sample_axis: 0
+      channel_axis: none
+      max_samples: null
+    filters: []
+
+descriptors:
+  - name: phase_fractions
+
+  - name: two_point
+    phase: 0
+    bins: 50
+    orientations: [xy, xz, yz]
+    n_slices: 5
+
+  - name: two_point
+    phase: 1
+    bins: 50
+    orientations: [xy, xz, yz]
+    n_slices: 5
+
+  - name: two_point
+    phase: 2
+    bins: 50
+    orientations: [xy, xz, yz]
+    n_slices: 5
+
+  - name: chord_length
+    phase: 0
+    bins: 32
+    orientations: [xy, xz, yz]
+    n_slices: 5
+
+  - name: chord_length
+    phase: 1
+    bins: 32
+    orientations: [xy, xz, yz]
+    n_slices: 5
+
+  - name: chord_length
+    phase: 2
+    bins: 32
+    orientations: [xy, xz, yz]
+    n_slices: 5
+
+  - name: lineal_path
+    phase: 0
+    max_length: 32
+    orientations: [xy, xz, yz]
+    n_slices: 5
+
+  - name: lineal_path
+    phase: 1
+    max_length: 32
+    orientations: [xy, xz, yz]
+    n_slices: 5
+
+  - name: lineal_path
+    phase: 2
+    max_length: 32
+    orientations: [xy, xz, yz]
+    n_slices: 5
+
+  # Pore-size distribution is kept for phase 0, assuming phase 0 is the pore phase.
+  - name: pore_size
+    phase: 0
+    bins: 32
+    max_samples: 5
+
+  - name: minkowski_basic
+    phase: 0
+    radii: [0, 1, 2, 3]
+
+  - name: minkowski_basic
+    phase: 1
+    radii: [0, 1, 2, 3]
+
+  - name: minkowski_basic
+    phase: 2
+    radii: [0, 1, 2, 3]
+
+  - name: diversity_diagnosis
+    gt_dataset: GT
+    phases: [0, 1, 2]
+    radii: [2, 4, 8, 16, 32]
+    orientations: [xy, xz, yz]
+    min_samples: 100
+    bins: 80
+    n_slices: 5
+    std_ratio_threshold: 0.5
+    required_fraction: 0.75
+
+output:
+  outdir: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM_MP_ILLITE\analysis_results_offset_sweep_MP_ILLITE'
+  save_raw_images: true
+  save_segmented_images: true
+  save_histograms: true
+  save_descriptor_plots: true
+  save_tables: true
+  save_vtk: true
+  render_vtk: false
+  max_vtk_samples: 10
+  grid_rows: 5
+  grid_cols: 3
+  dpi: 300

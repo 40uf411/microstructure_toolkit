@@ -1,0 +1,7 @@
+Smoke-test result after singleton-channel loader fix:
+
+python -m pytest -q
+6 passed in 7.69s
+
+Additional tested case:
+- scalar 3D datasets shaped (N, 1, H, W, D) are squeezed to (N, H, W, D) when channel_axis: none.

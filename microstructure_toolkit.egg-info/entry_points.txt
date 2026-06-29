@@ -1,0 +1,2 @@
+[console_scripts]
+microstructure-toolkit = microstructure_toolkit.cli:main

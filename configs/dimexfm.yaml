@@ -1,0 +1,375 @@
+dimension: 3
+seed: 0
+
+colors:
+  GT: "#000000"
+  calibrated_gt_spread: "#999999"
+  sweep_offset_p0_60: "#0072B2"
+  sweep_offset_p0_40: "#56B4E9"
+  sweep_offset_p0_20: "#009E73"
+  sweep_offset_p0_00: "#E69F00"
+  sweep_offset_m0_10: "#F0E442"
+  sweep_offset_m0_20: "#CC79A7"
+  sweep_offset_m0_40: "#D55E00"
+  sweep_offset_m0_60: "#D50035"
+
+# Segmentation is applied after scaling/normalization.
+# This config uses minmax normalization to [0, 1] before thresholding.
+# If you prefer z-score normalization, change scale_mode to normalize and threshold to 0.0.
+default_segmentation:
+  method: binary
+  scale_mode: minmax
+  threshold: 0.51
+  use_otsu: false
+  pores_are_dark: true
+  pore_label: 0
+
+datasets:
+  - name: GT
+    loader:
+      path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM\gt_samples'
+      pattern: "*.np*"
+      sample_axis: 0
+      channel_axis: none
+      max_samples: null
+    filters: []
+
+  - name: vols_euler_01_nfe001
+    loader:
+      path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM\nfe_sweep_out\volumes\vols_euler_01_nfe001.npy'
+      sample_axis: 0
+      channel_axis: none
+      max_samples: null
+    filters: []
+    segmentation:
+      method: binary
+      scale_mode: minmax
+      threshold: 0.51
+      use_otsu: false
+      pores_are_dark: true
+      pore_label: 0
+
+  - name: vols_euler_02_nfe002
+    loader:
+      path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM\nfe_sweep_out\volumes\vols_euler_02_nfe002.npy'
+      sample_axis: 0
+      channel_axis: none
+      max_samples: null
+    filters: []
+    segmentation:
+      method: binary
+      scale_mode: minmax
+      threshold: 0.51
+      use_otsu: false
+      pores_are_dark: true
+      pore_label: 0
+
+  - name: vols_euler_04_nfe004
+    loader:
+      path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM\nfe_sweep_out\volumes\vols_euler_04_nfe004.npy'
+      sample_axis: 0
+      channel_axis: none
+      max_samples: null
+    filters: []
+    segmentation:
+      method: binary
+      scale_mode: minmax
+      threshold: 0.51
+      use_otsu: false
+      pores_are_dark: true
+      pore_label: 0
+
+  - name: vols_euler_08_nfe008
+    loader:
+      path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM\nfe_sweep_out\volumes\vols_euler_08_nfe008.npy'
+      sample_axis: 0
+      channel_axis: none
+      max_samples: null
+    filters: []
+    segmentation:
+      method: binary
+      scale_mode: minmax
+      threshold: 0.51
+      use_otsu: false
+      pores_are_dark: true
+      pore_label: 0
+
+  - name: vols_midpoint_01_nfe002
+    loader:
+      path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM\nfe_sweep_out\volumes\vols_midpoint_01_nfe002.npy'
+      sample_axis: 0
+      channel_axis: none
+      max_samples: null
+    filters: []
+    segmentation:
+      method: binary
+      scale_mode: minmax
+      threshold: 0.51
+      use_otsu: false
+      pores_are_dark: true
+      pore_label: 0
+
+  - name: vols_midpoint_02_nfe004
+    loader:
+      path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM\nfe_sweep_out\volumes\vols_midpoint_02_nfe004.npy'
+      sample_axis: 0
+      channel_axis: none
+      max_samples: null
+    filters: []
+    segmentation:
+      method: binary
+      scale_mode: minmax
+      threshold: 0.51
+      use_otsu: false
+      pores_are_dark: true
+      pore_label: 0
+
+  - name: vols_midpoint_04_nfe008
+    loader:
+      path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM\nfe_sweep_out\volumes\vols_midpoint_04_nfe008.npy'
+      sample_axis: 0
+      channel_axis: none
+      max_samples: null
+    filters: []
+    segmentation:
+      method: binary
+      scale_mode: minmax
+      threshold: 0.51
+      use_otsu: false
+      pores_are_dark: true
+      pore_label: 0
+
+  - name: vols_midpoint_08_nfe016
+    loader:
+      path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM\nfe_sweep_out\volumes\vols_midpoint_08_nfe016.npy'
+      sample_axis: 0
+      channel_axis: none
+      max_samples: null
+    filters: []
+    segmentation:
+      method: binary
+      scale_mode: minmax
+      threshold: 0.51
+      use_otsu: false
+      pores_are_dark: true
+      pore_label: 0
+
+  - name: vols_midpoint_16_nfe032
+    loader:
+      path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM\nfe_sweep_out\volumes\vols_midpoint_16_nfe032.npy'
+      sample_axis: 0
+      channel_axis: none
+      max_samples: null
+    filters: []
+    segmentation:
+      method: binary
+      scale_mode: minmax
+      threshold: 0.51
+      use_otsu: false
+      pores_are_dark: true
+      pore_label: 0
+
+  - name: vols_midpoint_64_nfe128
+    loader:
+      path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM\nfe_sweep_out\volumes\vols_midpoint_64_nfe128.npy'
+      sample_axis: 0
+      channel_axis: none
+      max_samples: null
+    filters: []
+    segmentation:
+      method: binary
+      scale_mode: minmax
+      threshold: 0.51
+      use_otsu: false
+      pores_are_dark: true
+      pore_label: 0
+
+  # - name: +c
+    loader:
+      path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM\sample_outputs+c\generated_volumes.npy'
+      sample_axis: 0
+      channel_axis: none
+      max_samples: null
+    filters: []
+    segmentation:
+      method: binary
+      scale_mode: minmax
+      threshold: 0.51
+      use_otsu: false
+      pores_are_dark: true
+      pore_label: 0
+
+
+  # - name: calibrated_gt_spread
+  #   loader:
+  #     path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM_MP_ILLITE\offset_sweep_outputs\calibrated_gt_spread.npy'
+  #     sample_axis: 0
+  #     channel_axis: none
+  #     max_samples: null
+  #   filters: []
+  #   segmentation:
+  #     method: binary
+  #     scale_mode: minmax
+  #     threshold: 0.5
+  #     use_otsu: false
+  #     pores_are_dark: true
+  #     pore_label: 0
+
+  # - name: sweep_offset_p0_60
+  #   loader:
+  #     path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM_MP_ILLITE\offset_sweep_outputs\sweep_offset_p0_60.npy'
+  #     sample_axis: 0
+  #     channel_axis: none
+  #     max_samples: null
+  #   filters: []
+  #   segmentation:
+  #     method: binary
+  #     scale_mode: minmax
+  #     threshold: 0.5
+  #     use_otsu: false
+  #     pores_are_dark: true
+  #     pore_label: 0
+
+  # - name: sweep_offset_p0_40
+  #   loader:
+  #     path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM_MP_ILLITE\offset_sweep_outputs\sweep_offset_p0_40.npy'
+  #     sample_axis: 0
+  #     channel_axis: none
+  #     max_samples: null
+  #   filters: []
+  #   segmentation:
+  #     method: binary
+  #     scale_mode: minmax
+  #     threshold: 0.5
+  #     use_otsu: false
+  #     pores_are_dark: true
+  #     pore_label: 0
+
+  # - name: sweep_offset_p0_20
+  #   loader:
+  #     path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM_MP_ILLITE\offset_sweep_outputs\sweep_offset_p0_20.npy'
+  #     sample_axis: 0
+  #     channel_axis: none
+  #     max_samples: null
+  #   filters: []
+  #   segmentation:
+  #     method: binary
+  #     scale_mode: minmax
+  #     threshold: 0.5
+  #     use_otsu: false
+  #     pores_are_dark: true
+  #     pore_label: 0
+
+  # - name: sweep_offset_p0_00
+  #   loader:
+  #     path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM_MP_ILLITE\offset_sweep_outputs\sweep_offset_p0_00.npy'
+  #     sample_axis: 0
+  #     channel_axis: none
+  #     max_samples: null
+  #   filters: []
+  #   segmentation:
+  #     method: binary
+  #     scale_mode: minmax
+  #     threshold: 0.5
+  #     use_otsu: false
+  #     pores_are_dark: true
+  #     pore_label: 0
+
+  # - name: sweep_offset_m0_10
+  #   loader:
+  #     path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM_MP_ILLITE\offset_sweep_outputs\sweep_offset_m0_10.npy'
+  #     sample_axis: 0
+  #     channel_axis: none
+  #     max_samples: null
+  #   filters: []
+  #   segmentation:
+  #     method: binary
+  #     scale_mode: minmax
+  #     threshold: 0.5
+  #     use_otsu: false
+  #     pores_are_dark: true
+  #     pore_label: 0
+
+  # - name: sweep_offset_m0_20
+  #   loader:
+  #     path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM_MP_ILLITE\offset_sweep_outputs\sweep_offset_m0_20.npy'
+  #     sample_axis: 0
+  #     channel_axis: none
+  #     max_samples: null
+  #   filters: []
+  #   segmentation:
+  #     method: binary
+  #     scale_mode: minmax
+  #     threshold: 0.5
+  #     use_otsu: false
+  #     pores_are_dark: true
+  #     pore_label: 0
+
+  # - name: sweep_offset_m0_40
+  #   loader:
+  #     path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM_MP_ILLITE\offset_sweep_outputs\sweep_offset_m0_40.npy'
+  #     sample_axis: 0
+  #     channel_axis: none
+  #     max_samples: null
+  #   filters: []
+  #   segmentation:
+  #     method: binary
+  #     scale_mode: minmax
+  #     threshold: 0.5
+  #     use_otsu: false
+  #     pores_are_dark: true
+  #     pore_label: 0
+
+  # - name: sweep_offset_m0_60
+  #   loader:
+  #     path: 'C:\Users\aaouf\OneDrive - Studiecentrum voor Kernenergie\Desktop\workspace\CherryMSA\DimEXFM_MP_ILLITE\offset_sweep_outputs\sweep_offset_m0_60.npy'
+  #     sample_axis: 0
+  #     channel_axis: none
+  #     max_samples: null
+  #   filters: []
+  #   segmentation:
+  #     method: binary
+  #     scale_mode: minmax
+  #     threshold: 0.5
+  #     use_otsu: false
+  #     pores_are_dark: true
+  #     pore_label: 0
+
+descriptors:
+  - name: phase_fractions
+  - name: two_point
+    phase: 0
+    bins: 50
+    orientations: [xy, xz, yz]
+    n_slices: 3
+  - name: chord_length
+    phase: 0
+    bins: 32
+    orientations: [xy, xz, yz]
+    n_slices: 5
+  - name: lineal_path
+    phase: 0
+    max_length: 32
+    orientations: [xy, xz, yz]
+    n_slices: 5
+  - name: pore_size
+    phase: 0
+    bins: 32
+    max_samples: 5
+  - name: minkowski_basic
+    phase: 0
+    radii: [0, 1, 2]
+
+output:
+  outdir: ./results_3d_swift_nfe_spacial_c_cond
+  save_raw_images: true
+  save_segmented_images: true
+  save_histograms: true
+  save_descriptor_plots: true
+  save_tables: true
+  save_vtk: true
+  render_vtk: false
+  max_vtk_samples: 10
+  grid_rows: 5
+  grid_cols: 3
+  dpi: 300

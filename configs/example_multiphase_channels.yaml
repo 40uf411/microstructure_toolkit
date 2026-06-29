@@ -1,0 +1,52 @@
+dimension: 3
+seed: 0
+
+default_segmentation:
+  method: from_channels
+  scale_mode: unit
+  channel_strategy: truncated_one_hot
+  channel_threshold: 0.5
+  implicit_phase_label: 2
+  pore_label: 0
+
+datasets:
+  - name: GT
+    loader:
+      path: ./data/multiphase/gt_channels.npz
+      npz_key: arr_0
+      sample_axis: 0
+      channel_axis: 1
+    filters: []
+
+  - name: Generated
+    loader:
+      path: ./data/multiphase/generated_channels.npz
+      npz_key: arr_0
+      sample_axis: 0
+      channel_axis: 1
+    filters: []
+
+descriptors:
+  - name: phase_fractions
+  - name: two_point
+    phase: 0
+    bins: 40
+    orientations: [xy, xz, yz]
+  - name: chord_length
+    phase: 0
+    bins: 32
+    orientations: [xy, xz, yz]
+  - name: lineal_path
+    phase: 0
+    max_length: 32
+    orientations: [xy, xz, yz]
+
+output:
+  outdir: ./results_multiphase_channels
+  save_raw_images: true
+  save_segmented_images: true
+  save_histograms: true
+  save_descriptor_plots: true
+  save_tables: true
+  save_vtk: true
+  render_vtk: false
